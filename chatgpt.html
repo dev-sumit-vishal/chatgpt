@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Campus Robo Navigation</title>
+
+<style>
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f2f6fa;
+  text-align:center;
+  margin:0;
+  overflow:hidden;
+}
+
+h2{ color:#003366; }
+
+/* Campus */
+.campus{
+  width:95%;
+  max-width:900px;
+  aspect-ratio: 3/2;
+  margin:20px auto;
+  border:3px solid #003366;
+  position:relative;
+  background:#e8f0ff;
+  overflow:hidden;
+}
+
+/* Image */
+.campus img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Blocks */
+.block{
+  position:absolute;
+  padding:4px;
+  background:lawngreen;
+  border:2px solid #003366;
+  border-radius:6px;
+  font-size:10px;
+}
+
+/* Convert to % */
+.Block-A{top:35%; left:60%;}
+.cse{ top:33%; left:75%; }
+.Block-B{ top:35%; left:35%; }
+.Block-C{ top:45%; left:55%; }
+.admission{ top:35%; left:30%; }
+.Pro {top:55%; left:70%;}
+.Cantine{top:10%; left:75%;}
+.account{top:55%; left:78%;}
+.exam{top:55%; left:85%;}
+.Conference{top:10%; left:40%;}
+.Registrar{top:55%; left:25%;}
+.AG{top:80%; left:85%;}
+.NCC{top:85%; left:45%;}
+.parking{top:90%; left:65%;}
+.play{top:15%; left:5%;}
+
+/* Robo */
+.robo{
+  position:absolute;
+  width:5%;
+  aspect-ratio:1;
+  background:red;
+  border-radius:8px;
+  top:90%;
+  left:70%;
+  transition: all 1s ease;
+}
+
+.eye{
+  width:20%;
+  height:20%;
+  background:white;
+  border-radius:50%;
+  position:absolute;
+  top:20%;
+}
+.eye.left{ left:20%; }
+.eye.right{ right:20%; }
+
+/* Buttons */
+button{
+  margin:5px;
+  padding:8px 10px;
+  background:#003366;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+#rotateMsg{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:black;
+  color:white;
+  font-size:20px;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+@media screen and (orientation:portrait){
+  #rotateMsg{
+    display:flex;
+  }
+  .campus{
+    display:none;
+  }
+}
+
+
+/* Mobile */
+@media(max-width:600px){
+  .block{ font-size:8px; padding:2px; }
+  button{ font-size:12px; }
+}
+</style>
+</style>
+</head>
+
+<body>
+  <div id="rotateMsg">📱 Please rotate your phone</div>
+
+<h2> C.V.R.U Campus Robo</h2>
+
+<!-- Buttons -->
+<button onclick="goTo('Block-A')">BLOCK - A</button>
+<button onclick="goTo('Block-B')">BLOCK - B</button>
+<button onclick="goTo('Block-C')">BLOCK - C</button>
+<button onclick="goTo('cse')">C.S.E Dept</button>
+<button onclick="goTo('Registrar')">Registrar Chamber</button>
+<button onclick="goTo('admission')">Admission Cell</button>
+<button onclick="goTo('Pro ')">Pro VC chamber</button>
+<button onclick="goTo('account')">Account sec</button>
+<button onclick="goTo('Cantine')">CANTINE</button>
+<button onclick="goTo('Conference Hall')">Conference Hall</button>
+<button onclick="goTo('NCC')">NCC ground</button>
+<button onclick="goTo('AG')">AG ground</button>
+<button onclick="goTo('parking')">Parking</button>
+<button onclick="goTo('exam')">exam dept</button>
+<button onclick="goTo('play')">playground</button>
+
+<!-- Campus -->
+<div class="campus">
+     <div class="image"><img src="./WhatsApp Image 2025-12-14 at 10.06.29 AM.jpeg" alt=""></div>
+
+  <!-- Robo -->
+  <div id="robo" class="robo">
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+   
+  </div>
+
+  <!-- Departments -->
+  <div class="block cse">C.S.E Dept</div>
+  <div class="block Cantine">CANTINE</div>
+  <!-- <div class="block admission">Admission Cell</div> -->
+   <div class="block Pro">Pro VC chamber</div>
+  <div class="block AG">AG GROUND</div>
+  <div class="block account">Account sec</div>
+   <div class="block Block-A">BLOCK - A</div>
+   <div class="block Block-B">BLOCK - B</div>
+   <div class="block Block-C">BLOCK - C</div>
+  <div class="block NCC">NCC GROUND</div>
+  <div class="block admission">Admission <br>Cell</div>
+   <div class="block Conference">CONFERENCE - HALL</div>
+  <div class="block parking">PARKING</div>
+  <div class="block Registrar">Registrar Chamber</div>
+  <div class="block exam">exam dept</div>
+  <div class="block play">play ground</div>
+
+</div>
+
+<p id="info">Click a button to move Robo 🤖</p>
+
+<script>
+
+    function goTo(place){
+  const robo = document.getElementById("robo");
+  const info = document.getElementById("info");
+
+  const positions = {
+    "cse": ["33%","75%"],
+    "Cantine": ["10%","75%"],
+    "admission": ["35%","30%"],
+    "Pro ": ["55%","70%"],
+    "Block-B": ["35%","35%"],
+    "Block-C": ["45%","55%"],
+    "account": ["55%","78%"],
+    "exam": ["55%","85%"],
+    "Conference Hall": ["10%","40%"],
+    "Block-A": ["35%","60%"],
+    "AG": ["80%","85%"],
+    "Registrar": ["55%","25%"],
+    "NCC": ["85%","45%"],
+    "parking": ["90%","65%"],
+    "play": ["15%","5%"]
+  };
+
+  if(positions[place]){
+    robo.style.top = positions[place][0];
+    robo.style.left = positions[place][1];
+    info.innerText = "🤖 Robo reached " + place;
+  }
+}
+
+
+
+
+  
+
+</script>
+
+</body>
+</html>
+
